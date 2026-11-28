@@ -1,5 +1,6 @@
 #include "assetmanager.h"
 #include <QOpenGLShader>
+#include "logger.h"
 
 AssetManager::AssetManager() {}
 
@@ -23,11 +24,22 @@ void AssetManager::LoadShader(QString vertexShaderPath, QString fragmentShaderPa
 
     // compile vertex shader
     QOpenGLShader vertexShader(QOpenGLShader::Vertex);
-    vertexShader.compileSourceFile(vertexShaderPath);
+    if(!vertexShader.compileSourceFile(vertexShaderPath))
+    {
+        Logger::instance()->LogMessage("Failed to compile vertex shader.");
+        Logger::instance()->LogMessage(vertexShader.log());
+        return;
+    }
 
     // compile fragment shader
     QOpenGLShader fragmentShader(QOpenGLShader::Fragment);
-    vertexShader.compileSourceFile(fragmentShaderPath);
+    fragmentShader.compileSourceFile(fragmentShaderPath);
+    if(!fragmentShader.compileSourceFile(vertexShaderPath))
+    {
+        Logger::instance()->LogMessage("Failed to compile frament shader.");
+        Logger::instance()->LogMessage(vertexShader.log());
+        return;
+    }
 
 
     // load shader
