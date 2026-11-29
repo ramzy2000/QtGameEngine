@@ -54,7 +54,29 @@ void AssetManager::LoadShader(QString vertexShaderPath, QString fragmentShaderPa
 // get a shader
 QOpenGLShaderProgram* AssetManager::GetShader(QString name)
 {
+    if(_shaders.contains(name))
+    {
+        Logger::instance()->LogMessage("Error shader "+name+" already loaded in asset manager.");
+        return nullptr;
+    }
     return _shaders[name];
+}
+
+bool AssetManager::UnloadShader(QString name)
+{
+    // check if shader is loaded
+    if(!_shaders.contains(name))
+    {
+        return false;
+    }
+
+    // unload shader
+    QOpenGLShaderProgram* shaderProgram = _shaders[name];
+    delete shaderProgram;
+
+    // remove pointer from map
+    _shaders.remove(name);
+    return true;
 }
 
 AssetManager* AssetManager::_instance = nullptr;

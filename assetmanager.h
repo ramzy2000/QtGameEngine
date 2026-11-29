@@ -20,6 +20,9 @@ public:
 
     // get a shader
     QOpenGLShaderProgram* GetShader(QString name);
+
+    // unload shader
+    bool UnloadShader(QString name);
 };
 
 #endif // ASSETMANAGER_H
