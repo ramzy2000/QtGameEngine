@@ -21,12 +21,6 @@ void GameWindow::resizeGL(int w, int h)
 {
     QOpenGLFunctions *f = QOpenGLContext::currentContext()->functions();
     f->glViewport(0, 0, w, h);
-
-
-    // Update projection matrix and other size related settings:
-    //m_projection.setToIdentity();
-    //m_projection.perspective(45.0f, w / float(h), 0.01f, 100.0f);
-    //...
 }
 
 void GameWindow::paintGL()
