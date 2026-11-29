@@ -9,6 +9,8 @@ class Engine
 public:
     Engine();
 
+    void Init(entt::registry& registry, QOpenGLContext* context);
+
     // update the engine
     void Update(entt::registry& registry, QOpenGLContext* context, float dt);
 

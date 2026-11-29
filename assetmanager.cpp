@@ -14,12 +14,12 @@ AssetManager* AssetManager::instance()
 }
 
 // load a shader
-void AssetManager::LoadShader(QString vertexShaderPath, QString fragmentShaderPath, QString name)
+QOpenGLShaderProgram* AssetManager::LoadShader(QString vertexShaderPath, QString fragmentShaderPath, QString name)
 {
     // check if shader is alredy named
     if(_shaders.contains(name))
     {
-        return;
+        return _shaders[name];
     }
 
     // compile vertex shader
@@ -28,17 +28,16 @@ void AssetManager::LoadShader(QString vertexShaderPath, QString fragmentShaderPa
     {
         Logger::instance()->LogMessage("Failed to compile vertex shader.");
         Logger::instance()->LogMessage(vertexShader.log());
-        return;
+        return nullptr;
     }
 
     // compile fragment shader
     QOpenGLShader fragmentShader(QOpenGLShader::Fragment);
-    fragmentShader.compileSourceFile(fragmentShaderPath);
-    if(!fragmentShader.compileSourceFile(vertexShaderPath))
+    if(!fragmentShader.compileSourceFile(fragmentShaderPath))
     {
         Logger::instance()->LogMessage("Failed to compile frament shader.");
         Logger::instance()->LogMessage(vertexShader.log());
-        return;
+        return nullptr;
     }
 
 
@@ -49,17 +48,7 @@ void AssetManager::LoadShader(QString vertexShaderPath, QString fragmentShaderPa
 
     // add new shader to storeage map
     _shaders[name] = program;
-}
-
-// get a shader
-QOpenGLShaderProgram* AssetManager::GetShader(QString name)
-{
-    if(_shaders.contains(name))
-    {
-        Logger::instance()->LogMessage("Error shader "+name+" already loaded in asset manager.");
-        return nullptr;
-    }
-    return _shaders[name];
+    return program;
 }
 
 bool AssetManager::UnloadShader(QString name)

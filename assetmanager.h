@@ -16,7 +16,7 @@ public:
     static AssetManager* instance();
 
     // load a shader
-    void LoadShader(QString vertexShaderPath, QString fragmentShaderPath, QString name);
+    QOpenGLShaderProgram* LoadShader(QString vertexShaderPath, QString fragmentShaderPath, QString name);
 
     // get a shader
     QOpenGLShaderProgram* GetShader(QString name);

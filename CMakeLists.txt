@@ -40,6 +40,13 @@ qt_add_executable(QtGameEngine
     assetmanager.h assetmanager.cpp
 )
 
+set_target_properties(QtGameEngine PROPERTIES AUTORCC ON)
+
+target_sources(QtGameEngine
+    PRIVATE
+        resource.qrc
+)
+
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
 target_link_libraries(QtGameEngine

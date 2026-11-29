@@ -13,6 +13,8 @@ void GameWindow::initializeGL()
 
     //...
     Logger::instance()->LogMessage("Game Started");
+
+    engine.Init(EntityManager::instance()->registry(), context());
 }
 
 void GameWindow::resizeGL(int w, int h)

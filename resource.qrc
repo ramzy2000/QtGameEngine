@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>shaders/defaultVertexShader.vert</file>
+        <file>shaders/defaultFragmentShader.frag</file>
+    </qresource>
+</RCC>
