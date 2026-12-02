@@ -9,7 +9,7 @@
 #include <QOpenGLBuffer>
 #include <QOpenGLFunctions>
 
-class SpriteRenderer : protected QOpenGLFunctions
+class SpriteRenderer
 {
 public:
     // Constructor (inits shaders/shapes)

@@ -3,21 +3,19 @@
 
 Logger::Logger() {}
 
-Logger* Logger::_instance = nullptr;
-
-Logger* Logger::instance()
+LoggerWidget* Logger::loggerWidget = nullptr;
+Logger& Logger::instance()
 {
-    if(!_instance)
-    {
-        _instance = new Logger();
-    }
-    return _instance;
+    static Logger logger; // C++11 static local init is thread‑safe
+    return logger;
 }
 
 void Logger::LogMessage(QString message)
 {
     // capture the current log widget
-    LoggerWidget::instance()->append(message);
-
-    // post the message to it
+    if(loggerWidget)
+    {
+        loggerWidget->append(message+'\n');
+    }
+    // post the message to i
 }

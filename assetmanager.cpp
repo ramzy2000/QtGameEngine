@@ -26,8 +26,8 @@ QOpenGLShaderProgram* AssetManager::LoadShader(QString vertexShaderPath, QString
     QOpenGLShader vertexShader(QOpenGLShader::Vertex);
     if(!vertexShader.compileSourceFile(vertexShaderPath))
     {
-        Logger::instance()->LogMessage("Failed to compile vertex shader.");
-        Logger::instance()->LogMessage(vertexShader.log());
+        Logger::instance().LogMessage("Failed to compile vertex shader.");
+        Logger::instance().LogMessage(vertexShader.log());
         return nullptr;
     }
 
@@ -35,8 +35,8 @@ QOpenGLShaderProgram* AssetManager::LoadShader(QString vertexShaderPath, QString
     QOpenGLShader fragmentShader(QOpenGLShader::Fragment);
     if(!fragmentShader.compileSourceFile(fragmentShaderPath))
     {
-        Logger::instance()->LogMessage("Failed to compile frament shader.");
-        Logger::instance()->LogMessage(vertexShader.log());
+        Logger::instance().LogMessage("Failed to compile frament shader.");
+        Logger::instance().LogMessage(vertexShader.log());
         return nullptr;
     }
 

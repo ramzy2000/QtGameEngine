@@ -10,17 +10,24 @@
 SpriteRenderer::SpriteRenderer(QOpenGLShaderProgram* shader)
 {
     this->shader = shader;
+
+    vertexArrayObject = new QOpenGLVertexArrayObject();
+    bufferObject = new QOpenGLBuffer();
     this->initRenderData();
 }
 
 SpriteRenderer::~SpriteRenderer()
 {
     bufferObject->destroy();
+    delete vertexArrayObject;
+    delete bufferObject;
 }
 
 void SpriteRenderer::DrawSprite(GLuint textureId, glm::vec2 position, glm::vec2 size, float rotate, glm::vec3 color)
 {
-    glUseProgram(shader->programId());
+    QOpenGLFunctions* f = QOpenGLContext::currentContext()->functions();
+
+    f->glUseProgram(shader->programId());
 
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(position, 0.0f));  // first translate (transformations are: scale happens first, then rotation, and then final translation happens; reversed order)
@@ -33,23 +40,26 @@ void SpriteRenderer::DrawSprite(GLuint textureId, glm::vec2 position, glm::vec2 
 
     int modelLoc = this->shader->uniformLocation("model");
 
-    glUniformMatrix4fv(modelLoc,1, GL_FALSE, glm::value_ptr(model));
+    f->glUniformMatrix4fv(modelLoc,1, GL_FALSE, glm::value_ptr(model));
 
     int spriteColorLoc = this->shader->uniformLocation("spriteColor");
-    glUniform3fv(spriteColorLoc, 1, glm::value_ptr(color));
+    f->glUniform3fv(spriteColorLoc, 1, glm::value_ptr(color));
     // render textured quad
 
-    glActiveTexture(GL_TEXTURE0);
+    f->glActiveTexture(GL_TEXTURE0);
 
-    glBindTexture(GL_TEXTURE0, textureId);
+    f->glBindTexture(GL_TEXTURE0, textureId);
 
     vertexArrayObject->bind();
-    glDrawArrays(GL_TRIANGLES, 0, 6);
+    f->glDrawArrays(GL_TRIANGLES, 0, 6);
     vertexArrayObject->release();
 }
 
 void SpriteRenderer::initRenderData()
 {
+    QOpenGLFunctions* f = QOpenGLContext::currentContext()->functions();
+
+    f->glUseProgram(shader->programId());
     float vertices[] = {
         // pos      // tex
         0.0f, 1.0f, 0.0f, 1.0f,
@@ -70,9 +80,9 @@ void SpriteRenderer::initRenderData()
     bufferObject->allocate(vertices, sizeof(vertices));
     shader->bind();
 
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    f->glEnableVertexAttribArray(0);
+    f->glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
+    f->glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     bufferObject->release();
     vertexArrayObject->release();

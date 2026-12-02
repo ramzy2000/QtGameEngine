@@ -4,16 +4,17 @@
 #include <QObject>
 #include <QTextEdit>
 #include <QWidget>
+#include <QMutex>
 
 class LoggerWidget : public QTextEdit
 {
     Q_OBJECT
-public:
-    LoggerWidget(QWidget* parent = nullptr);
-
-    static LoggerWidget* instance();
 private:
-    static LoggerWidget* _instance;
+    LoggerWidget(const LoggerWidget&) = delete;
+    LoggerWidget& operator=(const LoggerWidget&) = delete;
+
+public:
+    explicit LoggerWidget(QWidget* parent = nullptr);
 };
 
 #endif // LOGGERWIDGET_H

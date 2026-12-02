@@ -3,11 +3,15 @@
 
 #include <entt/entt.hpp>
 #include <QOpenGLContext>
+#include "spriterenderer.h"
 
 class Engine
 {
 public:
     Engine();
+    ~Engine();
+
+    SpriteRenderer* spriteRenderer = nullptr;
 
     void Init(entt::registry& registry, QOpenGLContext* context);
 

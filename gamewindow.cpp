@@ -12,7 +12,7 @@ void GameWindow::initializeGL()
     f->glClearColor(0.392f, 0.584f, 0.929f, 1.0f);
 
     //...
-    Logger::instance()->LogMessage("Game Started");
+    Logger::instance().LogMessage("Game Started");
 
     engine.Init(EntityManager::instance()->registry(), context());
 }
