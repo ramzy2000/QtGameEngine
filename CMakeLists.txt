@@ -38,7 +38,8 @@ qt_add_executable(QtGameEngine
     engine.h engine.cpp
     system/System.h system/System.cpp
     assetmanager.h assetmanager.cpp
-    component/Shader.h
+    component/ShaderProgram.h
+    component/Sprite.h
 )
 
 set_target_properties(QtGameEngine PROPERTIES AUTORCC ON)

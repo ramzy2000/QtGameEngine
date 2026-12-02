@@ -9,7 +9,7 @@ void GameWindow::initializeGL()
 {
     // Set up the rendering context, load shaders and other resources, etc.:
     QOpenGLFunctions *f = QOpenGLContext::currentContext()->functions();
-    f->glClearColor(0.5f, 1.0f, 1.0f, 1.0f);
+    f->glClearColor(0.392f, 0.584f, 0.929f, 1.0f);
 
     //...
     Logger::instance()->LogMessage("Game Started");

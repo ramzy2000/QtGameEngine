@@ -68,4 +68,32 @@ bool AssetManager::UnloadShader(QString name)
     return true;
 }
 
+QOpenGLTexture* AssetManager::LoadTexture(QString filePath, QString name)
+{
+    // check if already loaded
+    if(_textures.contains(name))
+    {
+        return nullptr;
+    }
+
+    // Prepare texture
+    QOpenGLTexture *texture = new QOpenGLTexture(QImage(filePath).flipped());
+    texture->setMinificationFilter(QOpenGLTexture::LinearMipMapLinear);
+    texture->setMagnificationFilter(QOpenGLTexture::Linear);
+
+    _textures[name] = texture;
+
+    return texture;
+}
+
+QOpenGLTexture* AssetManager::GetTexture(QString name)
+{
+    // check if already loaded
+    if(_textures.contains(name))
+    {
+        return _textures[name];
+    }
+    return nullptr;
+}
+
 AssetManager* AssetManager::_instance = nullptr;
