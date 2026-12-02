@@ -5,9 +5,7 @@
 
 struct Sprite
 {
-    unsigned int quadVAO;
-    QOpenGLVertexArrayObject *m_vao;
-    QOpenGLBuffer *m_vbo;
+    GLuint textureId;
 };
 
 #endif // SPRITE_H

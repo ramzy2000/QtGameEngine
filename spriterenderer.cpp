@@ -15,11 +15,10 @@ SpriteRenderer::SpriteRenderer(QOpenGLShaderProgram* shader)
 
 SpriteRenderer::~SpriteRenderer()
 {
-    QOpenGLFunctions* f = QOpenGLContext::currentContext()->functions();
-    f->glDeleteBuffers(1, &this->quadVAO);
+    bufferObject->destroy();
 }
 
-void SpriteRenderer::DrawSprite(QOpenGLVertexArrayObject* vertexArrayObject, QOpenGLBuffer bufferObject, QOpenGLTexture* texture, glm::vec2 position, glm::vec2 size, float rotate, glm::vec3 color)
+void SpriteRenderer::DrawSprite(GLuint textureId, glm::vec2 position, glm::vec2 size, float rotate, glm::vec3 color)
 {
     glUseProgram(shader->programId());
 
@@ -42,7 +41,7 @@ void SpriteRenderer::DrawSprite(QOpenGLVertexArrayObject* vertexArrayObject, QOp
 
     glActiveTexture(GL_TEXTURE0);
 
-    glBindTexture(GL_TEXTURE0, texture->textureId());
+    glBindTexture(GL_TEXTURE0, textureId);
 
     vertexArrayObject->bind();
     glDrawArrays(GL_TRIANGLES, 0, 6);
