@@ -9,6 +9,6 @@ PlayerSpawner::PlayerSpawner(entt::registry& registry) : EntitySpawner(registry)
 entt::entity PlayerSpawner::SpawnEntity(glm::vec2 worldLocation)
 {
     entt::entity entity = EntitySpawner::SpawnEntity(worldLocation);
-    registry.emplace<PlayerSpawner>(entity);
+    registry.emplace<PlayerTag>(entity);
     return entity;
 }
