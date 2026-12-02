@@ -6,13 +6,13 @@
 
 class EntitySpawner
 {
-private:
+protected:
     entt::registry& registry;
 public:
     EntitySpawner(entt::registry& registry);
 
     // spawn a entity
-    entt::entity SpawnEntity(glm::vec2 worldLocation);
+    virtual entt::entity SpawnEntity(glm::vec2 worldLocation);
 };
 
 #endif // ENTITYSPAWNER_H
