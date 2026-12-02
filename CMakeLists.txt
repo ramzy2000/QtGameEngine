@@ -43,6 +43,7 @@ qt_add_executable(QtGameEngine
     entity/EntitySpawner.h entity/EntitySpawner.cpp
     entity/PlayerSpawner.h entity/PlayerSpawner.cpp
     component/tag/PlayerTag.h
+    spriterenderer.h spriterenderer.cpp
 )
 
 set_target_properties(QtGameEngine PROPERTIES AUTORCC ON)
