@@ -8,12 +8,14 @@
 #include <QOpenGLVertexArrayObject>
 #include <QOpenGLBuffer>
 #include <QOpenGLFunctions>
+#include <QObject>
 
-class SpriteRenderer
+class SpriteRenderer : public QObject
 {
+    Q_OBJECT
 public:
     // Constructor (inits shaders/shapes)
-    SpriteRenderer(QOpenGLShaderProgram* shader);
+    SpriteRenderer(QObject* parent, QOpenGLShaderProgram* shader);
     // Destructor
     ~SpriteRenderer();
     // Renders a defined quad textured with given sprite

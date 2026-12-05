@@ -31,28 +31,11 @@ void GameWindow::resizeGL(int w, int h)
 
 void GameWindow::paintGL()
 {
-    // Draw the scene:
-    QOpenGLFunctions *f = context()->functions();
-
-    // Calculate delta time in seconds
-
-    auto now = timer.elapsed(); // ms since start
-    auto dt = now - lastFrameTime;
-    lastFrameTime = now;
-
-
     entt::registry& registry = EntityManager::instance()->registry();
 
-    if(accumulator >= 1.0 / 60.0)
-    {
-        engine->FixedUpdate(registry, dt);
-        accumulator = 0.0f;
-    }
-    else
-    {
-        accumulator += dt;
-    }
+    engine->Update(registry, this->context());
 
-    engine->Update(registry, this->context(), dt);
-    timer.restart();
+    // paintGL runs only when Qt is asked to redraw. Request the next frame
+    // so the fixed step keeps accumulating.
+    update();
 }

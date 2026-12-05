@@ -14,7 +14,6 @@ class GameWindow : public QOpenGLWidget
 {
     Q_OBJECT
 public:
-    QElapsedTimer timer;
     qint64 lastFrameTime = 0.0f;
     Engine* engine;
     Logger* logger;

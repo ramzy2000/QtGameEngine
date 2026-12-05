@@ -7,7 +7,7 @@
 #include <QVector>
 #include <QVector2D>
 
-SpriteRenderer::SpriteRenderer(QOpenGLShaderProgram* shader)
+SpriteRenderer::SpriteRenderer(QObject* parent, QOpenGLShaderProgram* shader) : QObject(parent)
 {
     this->shader = shader;
 

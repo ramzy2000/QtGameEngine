@@ -6,12 +6,12 @@
 #include "component/Size.h"
 #include "component/Color.h"
 
-void InputSystem(entt::registry& registry, float dt)
+void InputSystem(entt::registry& registry)
 {
 
 }
 
-void RenderSystem(SpriteRenderer* spriteRenderer, entt::registry& registry, QOpenGLContext* context, float dt)
+void RenderSystem(SpriteRenderer* spriteRenderer, entt::registry& registry, QOpenGLContext* context)
 {
     QOpenGLFunctions* f = context->functions();
 

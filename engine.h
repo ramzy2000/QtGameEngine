@@ -5,12 +5,20 @@
 #include <QOpenGLContext>
 #include "SpriteRenderer.h"
 #include <QObject>
+#include <QElapsedTimer>
 #include "AssetManager.h"
 
 class Engine : public QObject
 {
     Q_OBJECT
 public:
+    QElapsedTimer timer;
+    double previous;
+    double elapsed;
+    double lag = 0.0;
+
+    double MS_PER_UPDATE = 16.7;
+
     Engine(QObject* object, Logger* logger);
     ~Engine();
 
@@ -23,10 +31,7 @@ public:
     void Init(entt::registry& registry, QOpenGLContext* context);
 
     // update the engine
-    void Update(entt::registry& registry, QOpenGLContext* context, float dt);
-
-    // fixed update the engine
-    void FixedUpdate(entt::registry& registry, float dt);
+    void Update(entt::registry& registry, QOpenGLContext* context);
 };
 
 #endif // ENGINE_H
