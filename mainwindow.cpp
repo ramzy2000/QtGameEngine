@@ -1,6 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "logger.h"
+#include "gamewindow.h"
+#include <QLayout>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -8,7 +10,15 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     setWindowTitle("Engine Editor");
-    Logger::loggerWidget = ui->textEdit;
+
+    logger = new Logger(this);
+
+    gameWindow = new GameWindow(nullptr, logger);
+    ui->gameWindowLayout->addWidget(gameWindow);
+    gameWindow->setMinimumHeight(600);
+
+    loggerWidget = new LoggerWidget(nullptr, logger);
+    ui->loggerLayout->addWidget(loggerWidget);
 }
 
 MainWindow::~MainWindow()

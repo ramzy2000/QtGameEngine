@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "loggerwidget.h"
+#include "gamewindow.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -17,7 +18,9 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
-
+    LoggerWidget* loggerWidget;
+    Logger* logger;
+    GameWindow* gameWindow;
 private:
     Ui::MainWindow *ui;
 };

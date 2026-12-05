@@ -4,14 +4,21 @@
 #include <entt/entt.hpp>
 #include <QOpenGLContext>
 #include "spriterenderer.h"
+#include <QObject>
+#include "assetmanager.h"
 
-class Engine
+class Engine : public QObject
 {
+    Q_OBJECT
 public:
-    Engine();
+    Engine(QObject* object, Logger* logger);
     ~Engine();
 
+    AssetManager* assetManager = nullptr;
+
     SpriteRenderer* spriteRenderer = nullptr;
+
+    Logger* logger;
 
     void Init(entt::registry& registry, QOpenGLContext* context);
 

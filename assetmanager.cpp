@@ -2,15 +2,9 @@
 #include <QOpenGLShader>
 #include "logger.h"
 
-AssetManager::AssetManager() {}
-
-AssetManager* AssetManager::instance()
+AssetManager::AssetManager(QObject* parent, Logger* logger) : QObject(parent)
 {
-    if(!_instance)
-    {
-        _instance = new AssetManager();
-    }
-    return _instance;
+    this->logger = logger;
 }
 
 // load a shader
@@ -22,31 +16,32 @@ QOpenGLShaderProgram* AssetManager::LoadShader(QString vertexShaderPath, QString
         return _shaders[name];
     }
 
-    // compile vertex shader
-    QOpenGLShader vertexShader(QOpenGLShader::Vertex);
-    if(!vertexShader.compileSourceFile(vertexShaderPath))
-    {
-        Logger::instance().LogMessage("Failed to compile vertex shader.");
-        Logger::instance().LogMessage(vertexShader.log());
-        return nullptr;
-    }
-
-    // compile fragment shader
-    QOpenGLShader fragmentShader(QOpenGLShader::Fragment);
-    if(!fragmentShader.compileSourceFile(fragmentShaderPath))
-    {
-        Logger::instance().LogMessage("Failed to compile frament shader.");
-        Logger::instance().LogMessage(vertexShader.log());
-        return nullptr;
-    }
-
-
-    // load shader
     QOpenGLShaderProgram* program = new QOpenGLShaderProgram();
-    program->addShader(&vertexShader);
-    program->addShader(&fragmentShader);
 
-    // add new shader to storeage map
+    if(!program->addShaderFromSourceFile(QOpenGLShader::Vertex, vertexShaderPath))
+    {
+        emit logger->LogMessage("Failed to compile vertex shader.");
+        emit logger->LogMessage(program->log());
+        delete program;
+        return nullptr;
+    }
+
+    if(!program->addShaderFromSourceFile(QOpenGLShader::Fragment, fragmentShaderPath))
+    {
+        emit logger->LogMessage("Failed to compile fragment shader.");
+        emit logger->LogMessage(program->log());
+        delete program;
+        return nullptr;
+    }
+
+    if(!program->link())
+    {
+        emit logger->LogMessage("Failed to link shader program.");
+        emit logger->LogMessage(program->log());
+        delete program;
+        return nullptr;
+    }
+
     _shaders[name] = program;
     return program;
 }
@@ -95,5 +90,3 @@ QOpenGLTexture* AssetManager::GetTexture(QString name)
     }
     return nullptr;
 }
-
-AssetManager* AssetManager::_instance = nullptr;

@@ -1,11 +1,12 @@
 #include "TestScene.h"
 #include "assetmanager.h"
 #include "entity/PlayerSpawner.h"
+
 TestScene::TestScene() {}
 
-void TestScene::Enter(entt::registry& registry)
+void TestScene::Enter(entt::registry& registry, AssetManager* assetManager)
 {
-    QOpenGLTexture* texture = AssetManager::instance()->LoadTexture(":/texture/texture/Characters(100x100 split)/Soldier/Soldier/Soldier_Idle.png", "Soldier_Idle");
+    QOpenGLTexture* texture = assetManager->LoadTexture(":/texture/texture/Characters(100x100 split)/Soldier/Soldier/Soldier_Idle.png", "Soldier_Idle");
 
     PlayerSpawner playerSpawner(registry);
 

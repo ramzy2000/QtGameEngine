@@ -1,9 +1,10 @@
 #include "scenemanager.h"
 #include "entitymanager.h"
 
-SceneManager::SceneManager() {}
-
-SceneManager* SceneManager::_instance = nullptr;
+SceneManager::SceneManager(QObject* parent, AssetManager* assetManager) : QObject(parent)
+{
+    this->assetManager = assetManager;
+}
 
 void SceneManager::LoadScene(Scene* scene)
 {
@@ -12,25 +13,16 @@ void SceneManager::LoadScene(Scene* scene)
     if(!_currentScene)
     {
         _currentScene = scene;
-        _currentScene->Enter(registry);
+        _currentScene->Enter(registry, assetManager);
         return;
     }
 
     // start load screen
 
     // unload current scene
-    _currentScene->Exit(registry);
+    _currentScene->Exit(registry, assetManager);
     // load new scene
-    _currentScene->Enter(registry);
+    _currentScene->Enter(registry, assetManager);
 
     // end load screen and display new scene
-}
-
-SceneManager* SceneManager::instance()
-{
-    if(!_instance)
-    {
-        _instance = new SceneManager();
-    }
-    return _instance;
 }

@@ -1,9 +1,15 @@
 #include "gamewindow.h"
 #include "logger.h"
 #include "entitymanager.h"
+#include <QDebug>
+#include <QTimer>
 
-GameWindow::GameWindow(QWidget *parent) : QOpenGLWidget(parent)
-{}
+GameWindow::GameWindow(QWidget *parent, Logger* logger)
+    : QOpenGLWidget(parent)
+    , logger(logger)
+{
+    engine = new Engine(this, this->logger);
+}
 
 void GameWindow::initializeGL()
 {
@@ -12,9 +18,9 @@ void GameWindow::initializeGL()
     f->glClearColor(0.392f, 0.584f, 0.929f, 1.0f);
 
     //...
-    Logger::instance().LogMessage("Game Started");
+    emit logger->LogMessage("Game Started");
 
-    engine.Init(EntityManager::instance()->registry(), context());
+    engine->Init(EntityManager::instance()->registry(), context());
 }
 
 void GameWindow::resizeGL(int w, int h)
@@ -29,15 +35,17 @@ void GameWindow::paintGL()
     QOpenGLFunctions *f = QOpenGLContext::currentContext()->functions();
 
     // Calculate delta time in seconds
-    qint64 now = timer.elapsed();
-    float dt = (now - lastFrameTime) / 1000.0f; // ms → seconds
+
+    auto now = timer.elapsed(); // ms since start
+    auto dt = now - lastFrameTime;
     lastFrameTime = now;
+
 
     entt::registry& registry = EntityManager::instance()->registry();
 
-    if(accumulator >= 1 / 60)
+    if(accumulator >= 1.0 / 60.0)
     {
-        engine.FixedUpdate(registry, dt);
+        engine->FixedUpdate(registry, dt);
         accumulator = 0.0f;
     }
     else
@@ -45,5 +53,6 @@ void GameWindow::paintGL()
         accumulator += dt;
     }
 
-    engine.Update(registry, this->context(), dt);
+    engine->Update(registry, this->context(), dt);
+    timer.restart();
 }

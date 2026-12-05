@@ -5,6 +5,7 @@
 #include <QTextEdit>
 #include <QWidget>
 #include <QMutex>
+#include "logger.h"
 
 class LoggerWidget : public QTextEdit
 {
@@ -12,9 +13,8 @@ class LoggerWidget : public QTextEdit
 private:
     LoggerWidget(const LoggerWidget&) = delete;
     LoggerWidget& operator=(const LoggerWidget&) = delete;
-
 public:
-    explicit LoggerWidget(QWidget* parent = nullptr);
+    explicit LoggerWidget(QWidget* parent = nullptr, Logger* logger = nullptr);
 };
 
 #endif // LOGGERWIDGET_H

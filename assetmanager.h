@@ -5,18 +5,18 @@
 #include <QMap>
 #include <QOpenGLShaderProgram>
 #include <QOpenGLTexture>
+#include <QObject>
+#include "logger.h"
 
-class AssetManager
+class AssetManager : public QObject
 {
+    Q_OBJECT
 private:
-    AssetManager();
-    static AssetManager* _instance;
     QMap<QString, QOpenGLShaderProgram*> _shaders;
     QMap<QString, QOpenGLTexture*> _textures;
-
+    Logger* logger;
 public:
-    static AssetManager* instance();
-
+    AssetManager(QObject* parent, Logger* logger);
     // load a shader
     QOpenGLShaderProgram* LoadShader(QString vertexShaderPath, QString fragmentShaderPath, QString name);
 
