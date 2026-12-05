@@ -32,7 +32,7 @@ void GameWindow::resizeGL(int w, int h)
 void GameWindow::paintGL()
 {
     // Draw the scene:
-    QOpenGLFunctions *f = QOpenGLContext::currentContext()->functions();
+    QOpenGLFunctions *f = context()->functions();
 
     // Calculate delta time in seconds
 

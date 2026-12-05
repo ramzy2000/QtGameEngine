@@ -14,19 +14,14 @@ class GameWindow : public QOpenGLWidget
 {
     Q_OBJECT
 public:
-    GameWindow(QWidget *parent = nullptr, Logger* logger = nullptr);
-
     QElapsedTimer timer;
     qint64 lastFrameTime = 0.0f;
-
     Engine* engine;
-
     Logger* logger;
 
+    GameWindow(QWidget *parent = nullptr, Logger* logger = nullptr);
     void initializeGL() override;
-
     void resizeGL(int w, int h) override;
-
     void paintGL() override;
 
 private:
