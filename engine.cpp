@@ -27,7 +27,6 @@ void Engine::Update(entt::registry& registry, QOpenGLContext* context, float dt)
     {
         RenderSystem(spriteRenderer, registry, context, dt);
     }
-    qDebug() << "Update "+QString::number(dt);
 }
 
 void Engine::Init(entt::registry& registry, QOpenGLContext* context)
@@ -49,5 +48,5 @@ void Engine::Init(entt::registry& registry, QOpenGLContext* context)
 // fixed update the engine
 void Engine::FixedUpdate(entt::registry& registry, float dt)
 {
-    emit logger->LogMessage("Fixed update ");
+
 }
