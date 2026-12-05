@@ -53,7 +53,9 @@ void Engine::Update(entt::registry& registry, QOpenGLContext* context)
         lag -= MS_PER_UPDATE;
         ++updates;
     }
-    RenderSystem(spriteRenderer, registry, context);
+
+    double alpha = lag / MS_PER_UPDATE;
+    RenderSystem(alpha, spriteRenderer, registry, context);
 }
 
 void Engine::Init(entt::registry& registry, QOpenGLContext* context)

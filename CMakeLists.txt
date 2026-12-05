@@ -47,6 +47,7 @@ qt_add_executable(QtGameEngine
     component/Size.h
     component/Rotation.h
     component/Color.h
+    component/Transform.h
 )
 
 set_target_properties(QtGameEngine PROPERTIES AUTORCC ON)

@@ -7,6 +7,6 @@
 
 void InputSystem(entt::registry& registry);
 
-void RenderSystem(SpriteRenderer* spriteRenderer, entt::registry& registry, QOpenGLContext* context);
+void RenderSystem(double alpha, SpriteRenderer* spriteRenderer, entt::registry& registry, QOpenGLContext* context);
 
 #endif // SYSTEM_H
