@@ -1,4 +1,4 @@
-#include "spriterenderer.h"
+#include "SpriteRenderer.h"
 #include <QOpenGLContext>
 #include <QOpenGLFunctions>
 #include <glm/glm.hpp>

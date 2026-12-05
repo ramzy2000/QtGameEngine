@@ -1,5 +1,5 @@
-#include "scenemanager.h"
-#include "entitymanager.h"
+#include "SceneManager.h"
+#include "EntityManager.h"
 
 SceneManager::SceneManager(QObject* parent, AssetManager* assetManager) : QObject(parent)
 {

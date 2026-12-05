@@ -1,4 +1,4 @@
-#include "loggerwidget.h"
+#include "LoggerWidget.h"
 
 LoggerWidget::LoggerWidget(QWidget* parent, Logger* logger) : QTextEdit(parent)
 {

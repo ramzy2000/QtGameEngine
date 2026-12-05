@@ -7,8 +7,8 @@
 #include <QOpenGLFunctions>
 #include <entt/entt.hpp>
 #include <QElapsedTimer>
-#include "engine.h"
-#include "logger.h"
+#include "Engine.h"
+#include "Logger.h"
 
 class GameWindow : public QOpenGLWidget
 {

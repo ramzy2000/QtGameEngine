@@ -3,7 +3,7 @@
 
 #include <entt/entt.hpp>
 #include <QOpenGLContext>
-#include "spriterenderer.h"
+#include "SpriteRenderer.h"
 
 void InputSystem(entt::registry& registry, float dt);
 

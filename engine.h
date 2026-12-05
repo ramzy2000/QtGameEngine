@@ -3,9 +3,9 @@
 
 #include <entt/entt.hpp>
 #include <QOpenGLContext>
-#include "spriterenderer.h"
+#include "SpriteRenderer.h"
 #include <QObject>
-#include "assetmanager.h"
+#include "AssetManager.h"
 
 class Engine : public QObject
 {

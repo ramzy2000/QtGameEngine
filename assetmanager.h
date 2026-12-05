@@ -6,7 +6,7 @@
 #include <QOpenGLShaderProgram>
 #include <QOpenGLTexture>
 #include <QObject>
-#include "logger.h"
+#include "Logger.h"
 
 class AssetManager : public QObject
 {

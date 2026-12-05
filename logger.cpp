@@ -1,4 +1,4 @@
-#include "logger.h"
-#include "loggerwidget.h"
+#include "Logger.h"
+#include "LoggerWidget.h"
 
 Logger::Logger(QObject* object) : QObject(object) {}

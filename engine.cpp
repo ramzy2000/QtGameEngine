@@ -1,7 +1,7 @@
-#include "engine.h"
+#include "Engine.h"
 #include "system/System.h"
 #include "scene/TestScene.h"
-#include "assetmanager.h"
+#include "AssetManager.h"
 #include <QDebug>
 #include <QString>
 

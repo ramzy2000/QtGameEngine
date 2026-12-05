@@ -5,7 +5,7 @@
 #include <QTextEdit>
 #include <QWidget>
 #include <QMutex>
-#include "logger.h"
+#include "Logger.h"
 
 class LoggerWidget : public QTextEdit
 {

@@ -1,6 +1,6 @@
-#include "assetmanager.h"
+#include "AssetManager.h"
 #include <QOpenGLShader>
-#include "logger.h"
+#include "Logger.h"
 
 AssetManager::AssetManager(QObject* parent, Logger* logger) : QObject(parent)
 {

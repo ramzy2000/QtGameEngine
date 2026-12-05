@@ -2,8 +2,8 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include "loggerwidget.h"
-#include "gamewindow.h"
+#include "LoggerWidget.h"
+#include "GameWindow.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

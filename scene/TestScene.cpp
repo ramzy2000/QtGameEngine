@@ -1,5 +1,5 @@
 #include "TestScene.h"
-#include "assetmanager.h"
+#include "AssetManager.h"
 #include "entity/PlayerSpawner.h"
 
 TestScene::TestScene() {}

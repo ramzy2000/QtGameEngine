@@ -24,26 +24,26 @@ qt_standard_project_setup()
 qt_add_executable(QtGameEngine
     WIN32 MACOSX_BUNDLE
     main.cpp
-    mainwindow.cpp
-    mainwindow.h
-    mainwindow.ui
-    gamewindow.h gamewindow.cpp
-    entitymanager.h entitymanager.cpp
+    MainWindow.cpp
+    MainWindow.h
+    MainWindow.ui
+    GameWindow.h GameWindow.cpp
+    EntityManager.h EntityManager.cpp
     scene/Scene.h
     scene/TestScene.h scene/TestScene.cpp
-    scenemanager.h scenemanager.cpp
-    logger.h logger.cpp
-    loggerwidget.h loggerwidget.cpp
+    SceneManager.h SceneManager.cpp
+    Logger.h Logger.cpp
+    LoggerWidget.h LoggerWidget.cpp
     component/Position.h
-    engine.h engine.cpp
+    Engine.h Engine.cpp
     system/System.h system/System.cpp
-    assetmanager.h assetmanager.cpp
+    AssetManager.h AssetManager.cpp
     component/ShaderProgram.h
     component/Sprite.h
     entity/EntitySpawner.h entity/EntitySpawner.cpp
     entity/PlayerSpawner.h entity/PlayerSpawner.cpp
     component/tag/PlayerTag.h
-    spriterenderer.h spriterenderer.cpp
+    SpriteRenderer.h SpriteRenderer.cpp
     component/Size.h
     component/Rotation.h
     component/Color.h

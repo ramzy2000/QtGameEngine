@@ -1,6 +1,6 @@
-#include "gamewindow.h"
-#include "logger.h"
-#include "entitymanager.h"
+#include "GameWindow.h"
+#include "Logger.h"
+#include "EntityManager.h"
 #include <QDebug>
 #include <QTimer>
 

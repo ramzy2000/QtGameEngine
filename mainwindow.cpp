@@ -1,7 +1,7 @@
-#include "mainwindow.h"
-#include "ui_mainwindow.h"
-#include "logger.h"
-#include "gamewindow.h"
+#include "MainWindow.h"
+#include "ui_MainWindow.h"
+#include "Logger.h"
+#include "GameWindow.h"
 #include <QLayout>
 
 MainWindow::MainWindow(QWidget *parent)

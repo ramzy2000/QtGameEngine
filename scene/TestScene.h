@@ -1,7 +1,7 @@
 #ifndef TESTSCENE_H
 #define TESTSCENE_H
 #include "Scene.h"
-#include "assetmanager.h"
+#include "AssetManager.h"
 
 class TestScene : public Scene
 {

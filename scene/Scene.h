@@ -2,7 +2,7 @@
 #define SCENE_H
 
 #include <entt/entt.hpp>
-#include "assetmanager.h"
+#include "AssetManager.h"
 
 class Scene
 {

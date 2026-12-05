@@ -2,7 +2,7 @@
 #define SCENEMANAGER_H
 #include "scene/Scene.h"
 #include <QObject>
-#include "assetmanager.h"
+#include "AssetManager.h"
 
 class SceneManager : public QObject
 {
