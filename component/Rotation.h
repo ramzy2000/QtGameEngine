@@ -3,7 +3,8 @@
 
 struct Rotation
 {
-    float value{0.0f};
+    float prev{0.0f};
+    float curr{0.0f};
 };
 
 #endif // ROTATION_H

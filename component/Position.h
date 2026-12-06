@@ -4,7 +4,8 @@
 
 struct Position
 {
-    glm::vec2 location;
+    glm::vec2 prev;
+    glm::vec2 curr;
 };
 
 #endif // POSITION_H

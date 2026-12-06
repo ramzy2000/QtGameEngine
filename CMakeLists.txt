@@ -48,6 +48,7 @@ qt_add_executable(QtGameEngine
     component/Rotation.h
     component/Color.h
     component/Transform.h
+    entity/SpawnSprite.h entity/SpawnSprite.cpp
 )
 
 set_target_properties(QtGameEngine PROPERTIES AUTORCC ON)
